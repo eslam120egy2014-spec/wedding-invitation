@@ -222,6 +222,9 @@ section{position:relative;z-index:1;padding:clamp(72px,11vw,110px) 0}
   transition:background .25s,border-color .25s}
 .upload-btn:hover{background:var(--paper-warm);border-color:var(--gold-2)}
 .gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:16px;max-width:800px;margin:0 auto}
+.mem-name{display:block;width:min(420px,100%);margin:0 auto 18px;border:1px solid var(--line-soft);border-radius:999px;background:#ffffff;padding:13px 20px;font-size:16px;color:var(--ink);text-align:center;outline:none;transition:border-color .25s,box-shadow .25s}
+.mem-name:focus{border-color:var(--gold-2);box-shadow:0 0 0 3px rgba(201,162,75,.20)}
+.gallery figcaption{padding:10px 12px;text-align:center;color:var(--gold);font-weight:600;font-size:14.5px;background:#ffffff}
 .gallery figure{margin:0;border-radius:12px;overflow:hidden;border:1px solid var(--line-soft);
   background:#ffffff;box-shadow:var(--shadow-soft)}
 .gallery img,.gallery video{width:100%;height:176px;object-fit:cover;display:block}
@@ -845,12 +848,14 @@ html.js .reveal.in{opacity:1;transform:none;filter:none}
       <div class="no">Chapter Four</div>
       <h2>لحظاتكم معنا</h2>
       <svg class="flourish" aria-hidden="true"><use href="#i-flourish"/></svg>
-      <p>شاركونا صوركم وفيديوهاتكم من الفرح، لتصبح هذه الصفحة ذكرى جميلة تجمعنا جميعاً</p>
+      <p>شاركونا صوركم من الفرح، لتصبح هذه الصفحة ذكرى جميلة تجمعنا جميعاً</p>
     </div>
+    <input class="mem-name" id="memName" type="text" maxlength="80" placeholder="اسمك الكريم (اختياري)" autocomplete="name">
     <div class="upload-row">
       <label class="upload-btn"><svg class="ic" aria-hidden="true"><use href="#i-camera"/></svg>اختر صورة<input type="file" id="photoInput" accept="image/*" multiple hidden></label>
       <label class="upload-btn"><svg class="ic" aria-hidden="true"><use href="#i-video"/></svg>اختر فيديو<input type="file" id="videoInput" accept="video/*" multiple hidden></label>
     </div>
+    <p class="form-msg" id="memMsg" role="status"></p>
     <div class="gallery" id="gallery"></div>
     <div class="empty" id="memEmpty">
       <svg class="big-icon" aria-hidden="true"><use href="#i-camera"/></svg>
@@ -1038,23 +1043,92 @@ html.js .reveal.in{opacity:1;transform:none;filter:none}
     });
   });
 
-  /* memories preview (this visit only) */
-  var gallery=document.getElementById("gallery"),memEmpty=document.getElementById("memEmpty");
-  function addFiles(input,isVideo){
-    Array.prototype.forEach.call(input.files,function(file){
-      var fig=document.createElement("figure"),url=URL.createObjectURL(file);
-      if(isVideo){
-        var v=document.createElement("video");v.src=url;v.controls=true;v.playsInline=true;fig.appendChild(v);
-      }else{
-        var img=document.createElement("img");img.src=url;img.alt="ذكرى من فرح إسلام وسلمى";fig.appendChild(img);
-      }
-      gallery.prepend(fig);
-    });
-    if(gallery.children.length)memEmpty.style.display="none";
-    input.value="";
+  /* memories: Firebase Firestore via REST (photos compressed client-side) */
+  var gallery=document.getElementById("gallery"),memEmpty=document.getElementById("memEmpty"),
+      memMsg=document.getElementById("memMsg"),memName=document.getElementById("memName");
+  var MEM_FS="https://firestore.googleapis.com/v1/projects/wedding-invitation-d3a48/databases/(default)/documents/memories",
+      MEM_KEY="AIzaSyDCheAzLc_zPjZ7JTBU5_vkqL2byusRXGc";
+  function memFigure(name,image){
+    var fig=document.createElement("figure"),img=document.createElement("img");
+    img.src=image;img.alt="ذكرى من فرح إسلام وسلمى";img.loading="lazy";img.decoding="async";
+    fig.appendChild(img);
+    if(name){var cap=document.createElement("figcaption");cap.textContent=name;fig.appendChild(cap);}
+    return fig;
   }
-  document.getElementById("photoInput").addEventListener("change",function(){addFiles(this,false);});
-  document.getElementById("videoInput").addEventListener("change",function(){addFiles(this,true);});
+  function loadMemories(){
+    var q={structuredQuery:{from:[{collectionId:"memories"}],
+      orderBy:[{field:{fieldPath:"createdAt"},direction:"DESCENDING"}],limit:30}};
+    fetch("https://firestore.googleapis.com/v1/projects/wedding-invitation-d3a48/databases/(default)/documents:runQuery?key="+MEM_KEY,{
+      method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(q)
+    }).then(function(r){return r.json();}).then(function(rows){
+      if(!Array.isArray(rows))return;
+      var shown=0;
+      rows.forEach(function(row){
+        var d=row.document;if(!d||!d.fields)return;
+        var name=d.fields.name&&d.fields.name.stringValue,
+            image=d.fields.image&&d.fields.image.stringValue;
+        if(!image||image.indexOf("data:image/jpeg;base64,")!==0)return;
+        gallery.appendChild(memFigure(name||"",image));shown++;
+      });
+      if(shown)memEmpty.style.display="none";
+    }).catch(function(){});
+  }
+  loadMemories();
+  function compressPhoto(file){
+    return new Promise(function(resolve,reject){
+      var url=URL.createObjectURL(file),img=new Image();
+      img.onload=function(){
+        URL.revokeObjectURL(url);
+        var maxSide=800,quality=.7,data="";
+        for(var attempt=0;attempt<6;attempt++){
+          var scale=Math.min(1,maxSide/Math.max(img.naturalWidth,img.naturalHeight));
+          var cv=document.createElement("canvas");
+          cv.width=Math.max(1,Math.round(img.naturalWidth*scale));
+          cv.height=Math.max(1,Math.round(img.naturalHeight*scale));
+          cv.getContext("2d").drawImage(img,0,0,cv.width,cv.height);
+          data=cv.toDataURL("image/jpeg",quality);
+          if(data.length<700000)break;
+          if(quality>.45)quality-=.1;else maxSide=Math.round(maxSide*.8);
+        }
+        if(data.length>=900000)reject(new Error("too-large"));else resolve(data);
+      };
+      img.onerror=function(){URL.revokeObjectURL(url);reject(new Error("bad-image"));};
+      img.src=url;
+    });
+  }
+  function uploadPhotos(input){
+    var files=Array.prototype.slice.call(input.files||[]);
+    input.value="";
+    if(!files.length)return;
+    var name=(memName.value||"").trim().slice(0,80)||"ضيف كريم",done=0,failed=0;
+    memMsg.textContent="جارٍ رفع صورتكم...";
+    files.reduce(function(chain,file){
+      return chain.then(function(){
+        return compressPhoto(file).then(function(image){
+          return fetch(MEM_FS+"?key="+MEM_KEY,{
+            method:"POST",headers:{"Content-Type":"application/json"},
+            body:JSON.stringify({fields:{
+              name:{stringValue:name},
+              image:{stringValue:image},
+              createdAt:{timestampValue:new Date().toISOString()}
+            }})
+          }).then(function(r){
+            if(!r.ok)throw new Error(r.status);
+            gallery.prepend(memFigure(name,image));
+            memEmpty.style.display="none";done++;
+          });
+        }).catch(function(){failed++;});
+      });
+    },Promise.resolve()).then(function(){
+      memMsg.textContent=done?("وصلت صورتكم، شكراً من القلب"+(failed?" (وتعذّر رفع بعض الصور)":""))
+        :"تعذّر رفع الصورة الآن، حاولوا مرة أخرى بعد قليل";
+    });
+  }
+  document.getElementById("photoInput").addEventListener("change",function(){uploadPhotos(this);});
+  document.getElementById("videoInput").addEventListener("change",function(){
+    this.value="";
+    memMsg.textContent="حالياً بنستقبل الصور بس، شاركونا أجمل صورة من الفرح";
+  });
 
   /* greetings: Firebase Firestore guestbook via REST (light, no SDK) */
   var form=document.getElementById("greetForm"),list=document.getElementById("greetList"),
