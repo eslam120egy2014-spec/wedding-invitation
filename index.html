@@ -261,16 +261,6 @@ section{position:relative;z-index:1;padding:clamp(72px,11vw,110px) 0}
 .greet-card b{color:var(--gold);padding-inline-start:28px}
 
 .save-date-row{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:36px}
-.rsvp-choices{display:flex;gap:12px;margin-bottom:20px}
-.rsvp-choices label{flex:1;display:flex;align-items:center;justify-content:center;gap:8px;
-  border:1.5px solid var(--line-soft);border-radius:999px;padding:13px 10px;cursor:pointer;
-  font-weight:700;color:var(--gold);background:var(--paper-soft);transition:border-color .25s,background .25s;margin:0}
-.rsvp-choices input{accent-color:var(--gold-2);width:18px;height:18px;margin:0}
-.rsvp-choices label:has(input:checked){border-color:var(--gold-2);background:var(--paper-warm)}
-.greet-form select{width:100%;border:1px solid var(--line-soft);border-radius:10px;
-  background:var(--paper-soft);padding:14px 16px;font-size:16px;color:var(--ink);
-  margin-bottom:20px;outline:none;font-family:inherit}
-.greet-form select:focus{border-color:var(--gold-2);background:#ffffff;box-shadow:0 0 0 3px rgba(201,162,75,.20)}
 
 /* closing */
 .closing{text-align:center;padding-bottom:clamp(96px,14vw,140px);overflow:hidden}
@@ -910,39 +900,6 @@ html.js .reveal.in{opacity:1;transform:none;filter:none}
   </div>
 </section>
 
-<div class="hairline" aria-hidden="true"></div>
-
-<!-- RSVP -->
-<section id="rsvp">
-  <div class="wrap reveal">
-    <div class="chapter">
-      <div class="no">Chapter Six</div>
-      <h2>تأكيد الحضور</h2>
-      <svg class="flourish" aria-hidden="true"><use href="#i-flourish"/></svg>
-      <p>يسعدنا تأكيد حضوركم لنحتفي معاً بهذه الليلة</p>
-    </div>
-    <form class="greet-form" id="rsvpForm">
-      <label for="rName">اسمك الكريم</label>
-      <input id="rName" type="text" maxlength="80" placeholder="اكتب اسمك هنا" autocomplete="name" required>
-      <label>هل ستحضر؟</label>
-      <div class="rsvp-choices">
-        <label><input type="radio" name="attending" value="yes" checked>نعم، بإذن الله</label>
-        <label><input type="radio" name="attending" value="no">أعتذر عن الحضور</label>
-      </div>
-      <label for="rGuests">عدد الحضور</label>
-      <select id="rGuests">
-        <option value="1">شخص واحد</option>
-        <option value="2">شخصان</option>
-        <option value="3">3 أشخاص</option>
-        <option value="4">4 أشخاص</option>
-        <option value="5">5 أشخاص</option>
-      </select>
-      <button class="btn" type="submit">تأكيد الحضور<svg class="ic" aria-hidden="true"><use href="#i-heart"/></svg></button>
-      <p class="form-msg" id="rsvpMsg" role="status"></p>
-    </form>
-  </div>
-</section>
-
 <!-- CLOSING -->
 <section class="closing">
   <div class="wrap reveal">
@@ -1257,32 +1214,6 @@ html.js .reveal.in{opacity:1;transform:none;filter:none}
     }).then(function(){btn.disabled=false;});
   });
 
-  /* RSVP: Firestore create-only (read in Firebase console, not shown publicly) */
-  var rsvpForm=document.getElementById("rsvpForm"),rsvpMsg=document.getElementById("rsvpMsg");
-  rsvpForm.addEventListener("submit",function(e){
-    e.preventDefault();
-    var name=document.getElementById("rName").value.trim().slice(0,80),
-        attending=rsvpForm.querySelector("input[name=attending]:checked").value==="yes",
-        guests=attending?parseInt(document.getElementById("rGuests").value,10)||1:0;
-    if(!name){rsvpMsg.textContent="من فضلكم اكتبوا الاسم";return;}
-    var btn=rsvpForm.querySelector("button[type=submit]");
-    btn.disabled=true;rsvpMsg.textContent="جارٍ تأكيد حضوركم...";
-    fetch("https://firestore.googleapis.com/v1/projects/wedding-invitation-d3a48/databases/(default)/documents/rsvp?key="+FS_KEY,{
-      method:"POST",headers:{"Content-Type":"application/json"},
-      body:JSON.stringify({fields:{
-        name:{stringValue:name},
-        attending:{booleanValue:attending},
-        guests:{integerValue:String(guests)},
-        createdAt:{timestampValue:new Date().toISOString()}
-      }})
-    }).then(function(r){
-      if(!r.ok)throw new Error(r.status);
-      rsvpForm.reset();
-      rsvpMsg.textContent=attending?"تم تأكيد حضوركم، ننتظركم بكل شوق":"وصلنا اعتذاركم، سنفتقدكم في هذه الليلة";
-    }).catch(function(){
-      rsvpMsg.textContent="تعذّر تأكيد الحضور الآن، حاولوا مرة أخرى بعد قليل";
-    }).then(function(){btn.disabled=false;});
-  });
 
   /* save the date: .ics download (8 Jan 2027, 7:00 PM Africa/Cairo) */
   document.getElementById("icsBtn").addEventListener("click",function(){
