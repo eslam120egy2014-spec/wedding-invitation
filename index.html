@@ -872,9 +872,9 @@ html.js .reveal.in{opacity:1;transform:none;filter:none}
     </div>
     <form class="greet-form" id="greetForm">
       <label for="gName">اسمك الكريم</label>
-      <input id="gName" type="text" placeholder="اكتب اسمك هنا" autocomplete="name" required>
+      <input id="gName" type="text" maxlength="80" placeholder="اكتب اسمك هنا" autocomplete="name" required>
       <label for="gMsg">رسالة التهنئة</label>
-      <textarea id="gMsg" placeholder="اكتب رسالة تهنئة" required></textarea>
+      <textarea id="gMsg" maxlength="1000" placeholder="اكتب رسالة تهنئة" required></textarea>
       <button class="btn" type="submit">أرسل التهنئة<svg class="ic" aria-hidden="true"><use href="#i-send"/></svg></button>
       <p class="form-msg" id="formMsg" role="status"></p>
     </form>
@@ -1056,23 +1056,81 @@ html.js .reveal.in{opacity:1;transform:none;filter:none}
   document.getElementById("photoInput").addEventListener("change",function(){addFiles(this,false);});
   document.getElementById("videoInput").addEventListener("change",function(){addFiles(this,true);});
 
-  /* greetings (this visit only) */
+  /* greetings: Firebase Firestore guestbook via REST (light, no SDK) */
   var form=document.getElementById("greetForm"),list=document.getElementById("greetList"),
       greetEmpty=document.getElementById("greetEmpty"),formMsg=document.getElementById("formMsg");
-  form.addEventListener("submit",function(e){
-    e.preventDefault();
-    var name=document.getElementById("gName").value.trim(),
-        msg=document.getElementById("gMsg").value.trim();
-    if(!name||!msg){formMsg.textContent="من فضلكم اكتبوا الاسم ورسالة التهنئة";return;}
+  var FS="https://firestore.googleapis.com/v1/projects/wedding-invitation-d3a48/databases/(default)/documents/wishes",
+      FS_KEY="AIzaSyDCheAzLc_zPjZ7JTBU5_vkqL2byusRXGc";
+  function greetCard(name,msg,when){
     var card=document.createElement("div");card.className="greet-card";
     var p=document.createElement("p");p.textContent=msg;
-    var b=document.createElement("b");b.textContent="— "+name;
+    var b=document.createElement("b");b.textContent="\u2014 "+name;
     card.appendChild(p);card.appendChild(b);
-    list.insertBefore(card,list.children[1]||null);
-    greetEmpty.style.display="none";
-    form.reset();
-    formMsg.textContent="وصلت تهنئتكم، شكراً من القلب";
-    card.scrollIntoView({behavior:"smooth",block:"center"});
+    if(when){
+      var t=document.createElement("time");
+      t.style.cssText="display:block;padding-inline-start:28px;margin-top:4px;font-size:13px;color:var(--ink-dim);opacity:.75";
+      t.textContent=when;card.appendChild(t);
+    }
+    return card;
+  }
+  function fmtDate(iso){
+    try{
+      return new Intl.DateTimeFormat("ar-EG",{day:"numeric",month:"long",year:"numeric"}).format(new Date(iso));
+    }catch(e){return "";}
+  }
+  function loadWishes(){
+    var q={
+      structuredQuery:{
+        from:[{collectionId:"wishes"}],
+        orderBy:[{field:{fieldPath:"createdAt"},direction:"DESCENDING"}],
+        limit:50
+      }
+    };
+    fetch("https://firestore.googleapis.com/v1/projects/wedding-invitation-d3a48/databases/(default)/documents:runQuery?key="+FS_KEY,{
+      method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(q)
+    }).then(function(r){return r.json();}).then(function(rows){
+      if(!Array.isArray(rows))return;
+      var shown=0;
+      rows.forEach(function(row){
+        var d=row.document;if(!d||!d.fields)return;
+        var name=d.fields.name&&d.fields.name.stringValue,
+            msg=d.fields.message&&d.fields.message.stringValue,
+            ts=d.fields.createdAt&&d.fields.createdAt.timestampValue;
+        if(!name||!msg)return;
+        list.appendChild(greetCard(name,msg,ts?fmtDate(ts):""));
+        shown++;
+      });
+      if(shown)greetEmpty.style.display="none";
+    }).catch(function(){});
+  }
+  loadWishes();
+  form.addEventListener("submit",function(e){
+    e.preventDefault();
+    var name=document.getElementById("gName").value.trim().slice(0,80),
+        msg=document.getElementById("gMsg").value.trim().slice(0,1000);
+    if(!name||!msg){formMsg.textContent="من فضلكم اكتبوا الاسم ورسالة التهنئة";return;}
+    var btn=form.querySelector("button[type=submit]");
+    btn.disabled=true;formMsg.textContent="جارٍ إرسال تهنئتكم...";
+    fetch(FS+"?key="+FS_KEY,{
+      method:"POST",headers:{"Content-Type":"application/json"},
+      body:JSON.stringify({fields:{
+        name:{stringValue:name},
+        message:{stringValue:msg},
+        createdAt:{timestampValue:new Date().toISOString()}
+      }})
+    }).then(function(r){
+      if(!r.ok)throw new Error(r.status);
+      return r.json();
+    }).then(function(){
+      var card=greetCard(name,msg,fmtDate(new Date().toISOString()));
+      list.insertBefore(card,list.children[1]||null);
+      greetEmpty.style.display="none";
+      form.reset();
+      formMsg.textContent="وصلت تهنئتكم، شكراً من القلب";
+      card.scrollIntoView({behavior:"smooth",block:"center"});
+    }).catch(function(){
+      formMsg.textContent="تعذّر إرسال التهنئة الآن، حاولوا مرة أخرى بعد قليل";
+    }).then(function(){btn.disabled=false;});
   });
 
   /* falling golden petals: far in the background (canvas z-index:0,
