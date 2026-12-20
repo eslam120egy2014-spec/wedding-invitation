@@ -260,6 +260,18 @@ section{position:relative;z-index:1;padding:clamp(72px,11vw,110px) 0}
 .greet-card p{margin:0 0 8px;font-size:17px;color:var(--ink-dim);padding-inline-start:28px}
 .greet-card b{color:var(--gold);padding-inline-start:28px}
 
+.save-date-row{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:36px}
+.rsvp-choices{display:flex;gap:12px;margin-bottom:20px}
+.rsvp-choices label{flex:1;display:flex;align-items:center;justify-content:center;gap:8px;
+  border:1.5px solid var(--line-soft);border-radius:999px;padding:13px 10px;cursor:pointer;
+  font-weight:700;color:var(--gold);background:var(--paper-soft);transition:border-color .25s,background .25s;margin:0}
+.rsvp-choices input{accent-color:var(--gold-2);width:18px;height:18px;margin:0}
+.rsvp-choices label:has(input:checked){border-color:var(--gold-2);background:var(--paper-warm)}
+.greet-form select{width:100%;border:1px solid var(--line-soft);border-radius:10px;
+  background:var(--paper-soft);padding:14px 16px;font-size:16px;color:var(--ink);
+  margin-bottom:20px;outline:none;font-family:inherit}
+.greet-form select:focus{border-color:var(--gold-2);background:#ffffff;box-shadow:0 0 0 3px rgba(201,162,75,.20)}
+
 /* closing */
 .closing{text-align:center;padding-bottom:clamp(96px,14vw,140px);overflow:hidden}
 .closing::before{content:"";position:absolute;bottom:-300px;left:50%;transform:translateX(-50%);
@@ -667,6 +679,7 @@ html.js .reveal.in{opacity:1;transform:none;filter:none}
 <symbol id="i-sparkle" viewBox="0 0 24 24"><path d="M12 2.5l2 6 6 2-6 2-2 6-2-6-6-2 6-2z" fill="currentColor"/></symbol>
 <symbol id="i-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-5.5-7-11a7 7 0 1 1 14 0c0 5.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.6"/></symbol>
 <symbol id="i-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></symbol>
+<symbol id="i-cal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M12 13v5M9.5 15.5h5"/></symbol>
 <symbol id="i-heart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><path d="M12 20.5S3.5 15.4 3.5 9.6A4.6 4.6 0 0 1 12 6.7a4.6 4.6 0 0 1 8.5 2.9c0 5.8-8.5 10.9-8.5 10.9z"/></symbol>
 <symbol id="i-music" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18.5V6l11-2.2v11.7"/><circle cx="6.5" cy="18.5" r="2.5"/><circle cx="17.5" cy="15.5" r="2.5"/></symbol>
 <symbol id="i-camera" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h2.5l2-2.5h7L17.5 8H20a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13.5" r="3.4"/></symbol>
@@ -786,6 +799,10 @@ html.js .reveal.in{opacity:1;transform:none;filter:none}
         <p>نشرف بوجودكم بيننا في هذه الليلة</p>
       </div>
     </div>
+    <div class="save-date-row">
+      <a class="btn" href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=%D8%AD%D9%81%D9%84%20%D8%B2%D9%81%D8%A7%D9%81%20%D8%A5%D8%B3%D9%84%D8%A7%D9%85%20%D9%88%D8%B3%D9%84%D9%85%D9%89&dates=20270108T170000Z/20270108T210000Z&details=%D8%AD%D9%81%D9%84%20%D8%B2%D9%81%D8%A7%D9%81%20%D8%A5%D8%B3%D9%84%D8%A7%D9%85%20%D9%85%D8%AD%D9%85%D9%88%D8%AF%20%D9%88%D8%B3%D9%84%D9%85%D9%89%20%D8%AD%D8%B3%D9%86%D9%8A%0A%D8%A7%D9%84%D9%85%D9%88%D9%82%D8%B9%3A%20https%3A//maps.app.goo.gl/D63hi7y5RpBA1JXs5&location=%D9%81%D9%8A%D9%84%D8%A7%20%D9%87%D9%8A%D9%81%D9%86%20%E2%80%93%20%D8%A7%D9%84%D9%85%D8%B1%D9%8A%D9%88%D8%B7%D9%8A%D8%A9%20%E2%80%93%20%D8%A7%D9%84%D9%87%D8%B1%D9%85%20%E2%80%93%20%D8%A7%D9%84%D8%AC%D9%8A%D8%B2%D8%A9%20%E2%80%93%20%D9%85%D8%B5%D8%B1" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-cal"/></svg>احفظ التاريخ</a>
+      <button class="btn ghost" id="icsBtn" type="button"><svg class="ic" aria-hidden="true"><use href="#i-cal"/></svg>تنزيل ملف التقويم</button>
+    </div>
   </div>
 </section>
 
@@ -890,6 +907,39 @@ html.js .reveal.in{opacity:1;transform:none;filter:none}
         <p>كونوا أول من يترك كلمة طيبة</p>
       </div>
     </div>
+  </div>
+</section>
+
+<div class="hairline" aria-hidden="true"></div>
+
+<!-- RSVP -->
+<section id="rsvp">
+  <div class="wrap reveal">
+    <div class="chapter">
+      <div class="no">Chapter Six</div>
+      <h2>تأكيد الحضور</h2>
+      <svg class="flourish" aria-hidden="true"><use href="#i-flourish"/></svg>
+      <p>يسعدنا تأكيد حضوركم لنحتفي معاً بهذه الليلة</p>
+    </div>
+    <form class="greet-form" id="rsvpForm">
+      <label for="rName">اسمك الكريم</label>
+      <input id="rName" type="text" maxlength="80" placeholder="اكتب اسمك هنا" autocomplete="name" required>
+      <label>هل ستحضر؟</label>
+      <div class="rsvp-choices">
+        <label><input type="radio" name="attending" value="yes" checked>نعم، بإذن الله</label>
+        <label><input type="radio" name="attending" value="no">أعتذر عن الحضور</label>
+      </div>
+      <label for="rGuests">عدد الحضور</label>
+      <select id="rGuests">
+        <option value="1">شخص واحد</option>
+        <option value="2">شخصان</option>
+        <option value="3">3 أشخاص</option>
+        <option value="4">4 أشخاص</option>
+        <option value="5">5 أشخاص</option>
+      </select>
+      <button class="btn" type="submit">تأكيد الحضور<svg class="ic" aria-hidden="true"><use href="#i-heart"/></svg></button>
+      <p class="form-msg" id="rsvpMsg" role="status"></p>
+    </form>
   </div>
 </section>
 
@@ -1205,6 +1255,50 @@ html.js .reveal.in{opacity:1;transform:none;filter:none}
     }).catch(function(){
       formMsg.textContent="تعذّر إرسال التهنئة الآن، حاولوا مرة أخرى بعد قليل";
     }).then(function(){btn.disabled=false;});
+  });
+
+  /* RSVP: Firestore create-only (read in Firebase console, not shown publicly) */
+  var rsvpForm=document.getElementById("rsvpForm"),rsvpMsg=document.getElementById("rsvpMsg");
+  rsvpForm.addEventListener("submit",function(e){
+    e.preventDefault();
+    var name=document.getElementById("rName").value.trim().slice(0,80),
+        attending=rsvpForm.querySelector("input[name=attending]:checked").value==="yes",
+        guests=attending?parseInt(document.getElementById("rGuests").value,10)||1:0;
+    if(!name){rsvpMsg.textContent="من فضلكم اكتبوا الاسم";return;}
+    var btn=rsvpForm.querySelector("button[type=submit]");
+    btn.disabled=true;rsvpMsg.textContent="جارٍ تأكيد حضوركم...";
+    fetch("https://firestore.googleapis.com/v1/projects/wedding-invitation-d3a48/databases/(default)/documents/rsvp?key="+FS_KEY,{
+      method:"POST",headers:{"Content-Type":"application/json"},
+      body:JSON.stringify({fields:{
+        name:{stringValue:name},
+        attending:{booleanValue:attending},
+        guests:{integerValue:String(guests)},
+        createdAt:{timestampValue:new Date().toISOString()}
+      }})
+    }).then(function(r){
+      if(!r.ok)throw new Error(r.status);
+      rsvpForm.reset();
+      rsvpMsg.textContent=attending?"تم تأكيد حضوركم، ننتظركم بكل شوق":"وصلنا اعتذاركم، سنفتقدكم في هذه الليلة";
+    }).catch(function(){
+      rsvpMsg.textContent="تعذّر تأكيد الحضور الآن، حاولوا مرة أخرى بعد قليل";
+    }).then(function(){btn.disabled=false;});
+  });
+
+  /* save the date: .ics download (8 Jan 2027, 7:00 PM Africa/Cairo) */
+  document.getElementById("icsBtn").addEventListener("click",function(){
+    var ics=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Islam Salma Wedding//AR","BEGIN:VEVENT",
+      "UID:eslam-salma-wedding-20270108@wedding-invitation",
+      "DTSTAMP:"+new Date().toISOString().replace(/[-:]/g,"").split(".")[0]+"Z",
+      "DTSTART:20270108T170000Z","DTEND:20270108T210000Z",
+      "SUMMARY:حفل زفاف إسلام وسلمى",
+      "LOCATION:فيلا هيفن – المريوطية – الهرم – الجيزة – مصر",
+      "DESCRIPTION:حفل زفاف إسلام محمود وسلمى حسني\\nالموقع: https://maps.app.goo.gl/D63hi7y5RpBA1JXs5",
+      "END:VEVENT","END:VCALENDAR"].join("\r\n");
+    var a=document.createElement("a");
+    a.href=URL.createObjectURL(new Blob([ics],{type:"text/calendar;charset=utf-8"}));
+    a.download="eslam-salma-wedding.ics";
+    document.body.appendChild(a);a.click();a.remove();
+    setTimeout(function(){URL.revokeObjectURL(a.href);},4000);
   });
 
   /* falling golden petals: far in the background (canvas z-index:0,
