@@ -324,6 +324,12 @@ section{position:relative;z-index:1;padding:clamp(72px,11vw,110px) 0}
 .chapter h2{font-size:clamp(32px,8.2vw,56px);text-wrap:balance;padding-inline:10px}
 .chapter p{text-wrap:balance;padding-inline:8px}
 .flourish{width:min(168px,62vw)}
+.divider-img{display:block;height:auto;margin:14px auto 0;object-fit:contain}
+.divider-hearts-es{width:min(230px,62vw);margin:10px auto 4px}
+.divider-gold-hearts{width:min(220px,58vw)}
+.divider-diamond{width:min(190px,50vw)}
+.divider-rings{width:min(360px,86vw)}
+.divider-fingerprint{width:min(210px,56vw);margin:30px auto 6px}
 .count-grid{direction:rtl}
 .count-cell b{direction:ltr;unicode-bidi:isolate;font-size:clamp(40px,11vw,88px)}
 .count-cell{padding:20px 2px 14px}
@@ -709,11 +715,7 @@ html.js .reveal.in{opacity:1;transform:none;filter:none}
 <header class="hero">
   <div class="frame">
     <p class="basmala">بسم الله الرحمن الرحيم</p>
-    <svg class="rings" width="96" height="54" viewBox="0 0 92 52" fill="none" aria-hidden="true">
-      <circle cx="34" cy="30" r="19" stroke="#c9a24b" stroke-width="2.4"/>
-      <circle cx="58" cy="30" r="19" stroke="#e3c57c" stroke-width="2.4"/>
-      <path d="M58 4l5 7-5 6-5-6 5-7z" fill="#c9a24b"/>
-    </svg>
+    <img class="flourish divider-img divider-hearts-es" data-asset="assets-src/divider-hearts-es.webp.b64" data-mime="image/webp" loading="lazy" decoding="async" alt="" aria-hidden="true" width="446" height="355">
     <p class="with-love">وبكل حب وسعادة</p>
     <p class="with-love-en en">With all love and happiness</p>
     <p class="invite-line">يسرّ العائلة الكريمة دعوتكم لحضور حفل زفاف</p>
@@ -743,7 +745,7 @@ html.js .reveal.in{opacity:1;transform:none;filter:none}
     <div class="chapter">
       <div class="no">Chapter One</div>
       <h2>حكاية إسلام وسلمى</h2>
-      <svg class="flourish" aria-hidden="true"><use href="#i-flourish"/></svg>
+      <img class="flourish divider-img divider-gold-hearts" data-asset="assets-src/divider-gold-hearts.webp.b64" data-mime="image/webp" loading="lazy" decoding="async" alt="" aria-hidden="true" width="440" height="269">
     </div>
     <div class="story-layout">
     <figure class="story-photo">
@@ -770,7 +772,7 @@ html.js .reveal.in{opacity:1;transform:none;filter:none}
     <div class="chapter">
       <div class="no">Chapter Two</div>
       <h2>تفاصيل الليلة</h2>
-      <svg class="flourish" aria-hidden="true"><use href="#i-flourish"/></svg>
+      <img class="flourish divider-img divider-diamond" data-asset="assets-src/divider-diamond.webp.b64" data-mime="image/webp" loading="lazy" decoding="async" alt="" aria-hidden="true" width="420" height="382">
     </div>
     <div class="details-grid">
       <div class="detail">
@@ -796,7 +798,7 @@ html.js .reveal.in{opacity:1;transform:none;filter:none}
     <div class="chapter">
       <div class="no">Counting Down</div>
       <h2>الأيام تقرّبنا منك</h2>
-      <svg class="flourish" aria-hidden="true"><use href="#i-flourish"/></svg>
+      <img class="flourish divider-img divider-rings" data-asset="assets-src/divider-rings.webp.b64" data-mime="image/webp" loading="lazy" decoding="async" alt="" aria-hidden="true" width="649" height="163">
       <p>نترقب هذه الليلة بكل شوق</p>
     </div>
     <div class="orn" aria-hidden="true" style="margin-top:-18px"><svg class="ic"><use href="#i-clock"/></svg></div>
@@ -816,7 +818,7 @@ html.js .reveal.in{opacity:1;transform:none;filter:none}
     <div class="chapter">
       <div class="no">Chapter Three</div>
       <h2>أنغام الليلة</h2>
-      <svg class="flourish" aria-hidden="true"><use href="#i-flourish"/></svg>
+      <img class="flourish divider-img divider-rings" data-asset="assets-src/divider-rings.webp.b64" data-mime="image/webp" loading="lazy" decoding="async" alt="" aria-hidden="true" width="649" height="163">
     </div>
     <div class="player" id="player">
       <svg class="corner tl" aria-hidden="true"><use href="#i-corner"/></svg><svg class="corner tr" aria-hidden="true"><use href="#i-corner"/></svg><svg class="corner bl" aria-hidden="true"><use href="#i-corner"/></svg><svg class="corner br" aria-hidden="true"><use href="#i-corner"/></svg><div class="disc" aria-hidden="true"><svg class="disc-note"><use href="#i-music"/></svg><span class="hole"></span></div>
@@ -848,7 +850,7 @@ html.js .reveal.in{opacity:1;transform:none;filter:none}
     <div class="chapter">
       <div class="no">Chapter Four</div>
       <h2>لحظاتكم معنا</h2>
-      <svg class="flourish" aria-hidden="true"><use href="#i-flourish"/></svg>
+      <img class="flourish divider-img divider-gold-hearts" data-asset="assets-src/divider-gold-hearts.webp.b64" data-mime="image/webp" loading="lazy" decoding="async" alt="" aria-hidden="true" width="440" height="269">
       <p>شاركونا صوركم من الفرح، لتصبح هذه الصفحة ذكرى جميلة تجمعنا جميعاً</p>
     </div>
     <input class="mem-name" id="memName" type="text" maxlength="80" placeholder="اسمك الكريم (اختياري)" autocomplete="name">
@@ -873,7 +875,7 @@ html.js .reveal.in{opacity:1;transform:none;filter:none}
     <div class="chapter">
       <div class="no">Chapter Five</div>
       <h2>اتركوا لنا كلمة</h2>
-      <svg class="flourish" aria-hidden="true"><use href="#i-flourish"/></svg>
+      <img class="flourish divider-img divider-rings" data-asset="assets-src/divider-rings.webp.b64" data-mime="image/webp" loading="lazy" decoding="async" alt="" aria-hidden="true" width="649" height="163">
       <p>كلماتكم الطيبة هي هدية نحتفظ بها في قلب هذه الدعوة</p>
     </div>
     <form class="greet-form" id="greetForm">
@@ -904,11 +906,7 @@ html.js .reveal.in{opacity:1;transform:none;filter:none}
       <img data-asset="assets-src/photo3.webp.b64" data-mime="image/webp" loading="lazy" decoding="async" alt="إسلام وسلمى ممسكان بأيدي بعضهما أمام أضواء ذهبية متلألئة" width="1000" height="1250" loading="eager">
       <figcaption class="photo-tag">إلى ليلة العمر</figcaption>
     </figure>
-    <svg class="rings" width="110" height="62" viewBox="0 0 92 52" fill="none" aria-hidden="true" style="margin-top:36px">
-      <circle cx="34" cy="30" r="19" stroke="#c9a24b" stroke-width="2.2"/>
-      <circle cx="58" cy="30" r="19" stroke="#e3c57c" stroke-width="2.2"/>
-      <path d="M58 4l5 7-5 6-5-6 5-7z" fill="#c9a24b"/>
-    </svg>
+    <img class="flourish divider-img divider-fingerprint" data-asset="assets-src/divider-fingerprint.webp.b64" data-mime="image/webp" loading="lazy" decoding="async" alt="" aria-hidden="true" width="397" height="422">
     <p class="names-sm">إسلام <span class="amp">&amp;</span> سلمى</p>
     <p class="when"><bdi class="date">8 يناير 2027</bdi> · الساعة <span class="num">7:00</span> مساءً</p>
     <p class="with">بكل الحب والشوق <svg class="ic" aria-hidden="true" style="color:var(--gold-2)"><use href="#i-heart"/></svg></p>
